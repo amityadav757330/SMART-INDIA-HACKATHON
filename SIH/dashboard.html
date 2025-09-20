@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard | Career Advisor</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="script.js" defer></script>
+</head>
+<body onload="protectPage(); loadDashboard();">
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="images/logo.png" class="logo" onerror="this.style.display='none'">
+      <h1>Career & Education Advisor</h1>
+    </div>
+    <ul class="nav-right">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="scholarship.html">Scholarships</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#" onclick="logoutUser()">Logout</a></li>
+      <li><button id="themeToggleTop" class="icon-btn">🌓</button></li>
+    </ul>
+  </nav>
+
+  <main class="dashboard">
+    <section class="profile-card card reveal">
+      <h2>👋 Welcome, <span id="userName">Student</span></h2>
+      <p id="userBio" class="muted">Your profile: saved education & interests will show here.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn" onclick="openProfileEditor()"><i class="fas fa-user-edit"></i> Edit Profile</button>
+        <button class="btn btn-outline" onclick="showSavedBookmarks()"><i class="fas fa-bookmark"></i> Bookmarks</button>
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <h3>🎯 Career Recommendations</h3>
+      <form onsubmit="getRecommendations(event)" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <input id="education" placeholder="Education (e.g. 12th, Graduate)" style="flex:1;min-width:200px;">
+        <input id="interest" placeholder="Interest (e.g. engineering, IT)" style="flex:1;min-width:200px;">
+        <button type="submit" class="btn-small"><i class="fas fa-search"></i> Recommend</button>
+      </form>
+      <ul id="recommendationList" style="margin-top:12px"></ul>
+    </section>
+
+    <section class="card reveal">
+      <h3>🏫 College Search</h3>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <input id="collegeSearch" placeholder="Search by name, stream or location" style="flex:1;min-width:240px;">
+        <select id="collegeFilter">
+          <option value="">All streams</option>
+          <option>Engineering</option>
+          <option>Medical</option>
+          <option>Agriculture</option>
+          <option>Arts & Sciences</option>
+        </select>
+        <button class="btn-small" onclick="searchColleges()"><i class="fas fa-search"></i> Search</button>
+        <button class="btn-small btn-outline" onclick="loadAllColleges()">Show All</button>
+      </div>
+      <div id="collegeResults" style="margin-top:12px;"></div>
+    </section>
+
+    
+
+    <section class="card reveal">
+      <h3>🤖 AI Chatbot (Text + Voice)</h3>
+      <div id="chatbox" class="chatbox" aria-live="polite"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <input id="chatInput" placeholder="Type your question..." style="flex:1;">
+        <button class="btn-small" onclick="startVoice()"><i class="fas fa-microphone"></i></button>
+        <button class="btn-small" onclick="handleAiChat()"><i class="fas fa-paper-plane"></i> Send</button>
+      </div>
+      <p class="muted" style="margin-top:8px">Tip: Ask things like "What can I do after 12th Science?" or "List engineering colleges in Srinagar".</p>
+    </section>
+  </main>
+
+ 
+  <div id="profileModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content card">
+      <h3>Edit Profile</h3>
+      <label>Education</label>
+      <input id="modalEducation">
+      <label>Interest</label>
+      <input id="modalInterest">
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn" onclick="saveProfile()">Save</button>
+        <button class="btn btn-outline" onclick="closeProfileEditor()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Govt. of J&K | Smart India Hackathon Project</p>
+  </footer>
+
+  <script>
+   
+    window.addEventListener('load', () => {
+      const ctx = document.getElementById('careerChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Engineering','Medical','Business','IT','Agriculture'],
+          datasets: [{
+            label: 'Interest Score (demo)',
+            data: [65, 52, 40, 75, 28],
+            backgroundColor: ['rgba(0,119,182,0.7)','rgba(0,180,216,0.7)','rgba(255,205,86,0.7)','rgba(54,162,235,0.7)','rgba(153,102,255,0.7)']
+          }]
+        },
+        options: { responsive:true, maintainAspectRatio:false }
+      });
+
+     
+      document.querySelectorAll('.reveal').forEach((el,i)=> setTimeout(()=> el.classList.add('visible'), 120*i));
+    });
+  </script>
+</body>
+</html>

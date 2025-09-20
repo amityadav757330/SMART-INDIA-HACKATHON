@@ -1,0 +1,6 @@
+[
+  {"education":"12th","interest":"engineering","recommendations":["B.Tech (CSE/EE/ME)","Polytechnic Diploma","JEE / State engineering exams preparation"]},
+  {"education":"12th","interest":"medical","recommendations":["MBBS / BDS (NEET)","B.Sc Nursing","Paramedical courses"]},
+  {"education":"graduate","interest":"it","recommendations":["MCA / M.Tech","Data Science & AI courses","Software engineer roles / internships"]},
+  {"education":"graduate","interest":"business","recommendations":["MBA (Marketing/Finance)","Startups & entrepreneurship","Management trainee roles"]}
+]

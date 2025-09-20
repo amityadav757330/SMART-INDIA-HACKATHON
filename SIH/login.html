@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login | Career Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="images/logo.png" class="logo" onerror="this.style.display='none'">
+      <h1>Career & Education Advisor</h1>
+    </div>
+    <ul class="nav-right">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="register.html">Register</a></li>
+    </ul>
+  </nav>
+
+  <form class="form-card" onsubmit="loginUser(event)">
+    <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+    <label>Username</label>
+    <input id="username" type="text" required placeholder="username">
+    <label>Password</label>
+    <input id="password" type="password" required placeholder="password">
+    <button type="submit">Login</button>
+    <p class="muted">This demo stores accounts locally in your browser. For production, use a secure backend.</p>
+  </form>
+
+  <footer>
+    <p>© 2025 Govt. of J&K</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register | Career Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="images/logo.png" class="logo" onerror="this.style.display='none'">
+      <h1>Career & Education Advisor</h1>
+    </div>
+    <ul class="nav-right">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <form class="form-card" onsubmit="registerUser(event)">
+    <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+    <label>Username</label>
+    <input id="reg_username" type="text" required placeholder="choose a username">
+    <label>Password</label>
+    <input id="reg_password" type="password" required placeholder="create a password">
+    <label>Full Name</label>
+    <input id="reg_name" type="text" placeholder="Your full name (optional)">
+    <button type="submit">Register</button>
+    <p class="muted">Accounts stored locally for demo. Use backend for real apps.</p>
+  </form>
+
+  <footer>
+    <p>© 2025 Govt. of J&K</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Career & Education Advisor</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Body */
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9); 
+      margin:0; padding:0; color: #333;
+    }
+
+    /* Navbar */
+    .navbar { 
+      display:flex; justify-content:space-between; align-items:center; 
+      padding:15px 30px; background: linear-gradient(to right, #1565c0, #42a5f5); color:white; 
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .navbar a { 
+      color:white; text-decoration:none; margin-left:20px; font-weight:bold; transition:0.3s;
+    }
+    .navbar a:hover { 
+      color:#ffeb3b; 
+    }
+    .navbar .logo { 
+      width:50px; height:50px; margin-right:10px; vertical-align:middle; border-radius:8px;
+    }
+
+    /* Main container */
+    main { max-width:900px; margin:40px auto; padding:0 20px; }
+
+    /* Card */
+    .card { 
+      background: linear-gradient(to right, #ffffff, #e3f2fd); 
+      padding:30px 35px; border-radius:15px; 
+      box-shadow:0 6px 18px rgba(0,0,0,0.15); 
+      margin-bottom:30px; transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+
+    h2, h3 { color:#1565c0; }
+    ul { list-style-type:none; padding-left:0; }
+    ul li { margin:10px 0; padding-left:25px; position:relative; }
+    ul li:before { content:"✔"; position:absolute; left:0; color:#43a047; font-weight:bold; }
+
+    .muted { color:#555; font-size:0.95em; }
+
+    /* Footer */
+    footer { 
+      background: linear-gradient(to right, #1565c0, #42a5f5); 
+      color:white; text-align:center; padding:20px 0; margin-top:20px; box-shadow:0 -2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="images/logo.png" class="logo" onerror="this.style.display='none'">
+      <span style="font-size:1.5em; font-weight:bold;">Career & Education Advisor</span>
+    </div>
+    <div class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="scholarships.html">Scholarships</a>
+      <a href="quiz.html">Quiz</a>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <main>
+    <section class="card">
+      <h2>ℹ️ About Career & Education Advisor</h2>
+      <p>
+        <strong>Career & Education Advisor</strong> is an innovative platform designed to guide students 
+        in <b>Jammu & Kashmir</b> and across India to make informed decisions about their education, 
+        career, and skill development. The platform combines <b>personalized recommendations, scholarship opportunities, quizzes, and AI-assisted guidance</b> to empower students in choosing the right path.
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>🎯 Mission</h3>
+      <p>
+        To provide students with <b>accessible, reliable, and personalized guidance</b> that helps them 
+        navigate the complex world of education and careers efficiently. We aim to bridge the gap 
+        between potential, knowledge, and opportunity.
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>🌟 Vision</h3>
+      <p>
+        To become the <b>most trusted career guidance platform</b> for students in India, enabling them 
+        to achieve their academic and professional goals with confidence and clarity.
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>🚀 Key Features</h3>
+      <ul>
+        <li>📊 Personalized Career & Education Dashboard</li>
+        <li>🎓 Scholarship Finder with eligibility criteria</li>
+        <li>💬 AI Chatbot for real-time guidance</li>
+        <li>🧠 Career & Personality Quizzes</li>
+        <li>🤝 Mentor Connect for expert advice</li>
+        <li>📈 Progress Tracker and Milestones</li>
+        <li>🏆 Gamification to motivate students</li>
+        <li>📚 Study and Course Recommendations</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>👥 Team</h3>
+      <p>
+        Founded by <b>SHIVANSH SHUKLA</b> and team in September 2025 for the Smart India Hackathon, 
+        this project demonstrates a <b>full-fledged career guidance platform prototype</b> with 
+        real-world applicability.
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>🔧 Future Development</h3>
+      <ul>
+        <li>🔒 Secure user authentication and profiles</li>
+        <li>💾 Backend integration using Node.js/Express or Firebase</li>
+        <li>📈 Database storage for quizzes, scholarships, and progress tracking</li>
+        <li>🤖 AI-powered personalized career advice</li>
+        <li>🎥 Video tutorials and day-in-the-life insights for careers</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>📢 Impact</h3>
+      <p>
+        By using this platform, students can make <b>well-informed decisions</b> regarding 
+        courses, scholarships, and career paths. The system promotes 
+        <b>skill development, awareness, and future readiness</b> for a competitive job market.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Career & Education Advisor | Govt. of J&K</p>
+  </footer>
+
+</body>
+</html>

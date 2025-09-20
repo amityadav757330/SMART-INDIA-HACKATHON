@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Finder | Career Advisor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Reset & Body */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; font-family: 'Poppins', sans-serif; scroll-behavior:smooth; background:linear-gradient(135deg,#f5f7fa,#c3cfe2);}
+  body { display:flex; flex-direction:column; }
+
+  /* Navbar */
+  .navbar { display:flex; justify-content:space-between; align-items:center; padding:15px 30px; background:#1565c0; color:white; box-shadow:0 4px 12px rgba(0,0,0,0.2); position:sticky; top:0; z-index:100; }
+  .navbar a { color:white; text-decoration:none; margin-left:20px; font-weight:bold; transition:0.3s; }
+  .navbar a:hover { color:#ffeb3b; }
+  .navbar .logo { width:50px; height:50px; margin-right:10px; border-radius:8px; }
+
+  /* Main layout */
+  main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:30px; gap:25px; }
+
+  /* Cards */
+  .card { background:white; border-radius:20px; padding:25px; width:90%; max-width:900px; box-shadow:0 8px 24px rgba(0,0,0,0.15); opacity:0; transform:translateY(30px); transition:0.6s ease-out; }
+  .card.visible { opacity:1; transform:translateY(0); }
+
+  h2, h3 { color:#1565c0; margin-bottom:15px; }
+  p, li { color:#333; }
+  ul { padding-left:20px; }
+
+  input, select, button { padding:12px; border-radius:12px; border:1px solid #ccc; font-size:1em; margin:10px 0; transition:0.3s; }
+  input:focus, select:focus { border-color:#1565c0; outline:none; box-shadow:0 0 8px rgba(21,101,192,0.3); }
+  button { background:#1565c0; color:white; border:none; cursor:pointer; transition:0.3s; }
+  button:hover { background:#42a5f5; transform:translateY(-2px); }
+
+  /* Footer */
+  footer { background:#1565c0; color:white; text-align:center; padding:15px; margin-top:auto; border-top:2px solid #42a5f5; }
+
+  /* Reveal animation */
+  .reveal { opacity:0; transform:translateY(30px); transition:0.6s ease-out; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="images/logo.png" class="logo" onerror="this.style.display='none'">
+    <h1>Career & Education Advisor</h1>
+  </div>
+  <ul class="nav-right">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="scholarship.html">Scholarships</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- College Finder Form -->
+  <section class="card reveal">
+    <h2>🏫 College Finder - Jammu & Kashmir</h2>
+    <p>Select your interest/stream to get a list of suitable colleges in Jammu & Kashmir.</p>
+    <select id="interestSelect">
+      <option value="">Select Stream</option>
+      <option value="Engineering">Engineering</option>
+      <option value="Medical">Medical</option>
+      <option value="Agriculture">Agriculture</option>
+      <option value="Arts & Sciences">Arts & Sciences</option>
+      <option value="Business">Business</option>
+      <option value="IT">IT/Computer Science</option>
+    </select>
+    <button onclick="findColleges()">Find Colleges</button>
+  </section>
+
+  <!-- Results -->
+  <section class="card reveal">
+    <h3>📚 Recommended Colleges:</h3>
+    <ul id="collegeList"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Govt. of J&K | Smart India Hackathon Project</p>
+</footer>
+
+<script>
+  const collegeDB = {
+    "Engineering": ["NIT Srinagar", "Model Institute of Engineering & Technology, Jammu", "SPS College of Engineering & Technology, Jammu"],
+    "Medical": ["SKIMS Srinagar", "Government Medical College, Jammu", "Government Medical College, Srinagar"],
+    "Agriculture": ["Sher-e-Kashmir University of Agricultural Sciences & Technology, Jammu", "SKUAST-K Srinagar"],
+    "Arts & Sciences": ["University of Jammu", "University of Kashmir", "Government College for Women, Jammu"],
+    "Business": ["ICFAI Business School, Jammu", "School of Business Studies, University of Jammu"],
+    "IT": ["NIT Srinagar IT Department", "Model Institute of Engineering & Technology IT, Jammu"]
+  };
+
+  function findColleges(){
+    const interest = document.getElementById('interestSelect').value;
+    const list = document.getElementById('collegeList');
+    list.innerHTML = '';
+    if(!interest){
+      alert("Please select your interest/stream.");
+      return;
+    }
+    if(collegeDB[interest]){
+      collegeDB[interest].forEach(college => {
+        const li = document.createElement('li');
+        li.textContent = college;
+        list.appendChild(li);
+      });
+    } else {
+      list.innerHTML = "<li>No colleges found for this stream.</li>";
+    }
+  }
+
+  // Reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  window.addEventListener('scroll', () => {
+    for(let i=0; i<reveals.length; i++){
+      const windowHeight = window.innerHeight;
+      const revealTop = reveals[i].getBoundingClientRect().top;
+      const revealPoint = 150;
+      if(revealTop < windowHeight - revealPoint){
+        reveals[i].classList.add('visible');
+      }
+    }
+  });
+
+  // Initial reveal for first section
+  window.addEventListener('load', () => {
+    reveals.forEach((el, i) => setTimeout(() => el.classList.add('visible'), 150*i));
+  });
+</script>
+
+</body>
+</html>

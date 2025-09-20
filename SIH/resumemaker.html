@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Attractive Resume Builder — 3 Templates</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+
+<script src="https://unpkg.com/lucide@0.264.0/dist/lucide.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<style>
+  :root{
+    --bg1: linear-gradient(135deg,#eaf2ff 0%, #fdfbff 100%);
+    --bg2: linear-gradient(135deg,#07122b 0%, #041226 100%);
+    --card: rgba(255,255,255,0.65);
+    --glass: rgba(255,255,255,0.12);
+    --accent: #2563eb;
+    --accent2:#7c3aed;
+    --muted: #556270;
+    --shadow: 0 12px 36px rgba(8,20,40,0.08);
+  }
+  html,body{height:100%;margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial;color:#072034;background:var(--bg1);transition:background .3s,color .3s}
+  body.dark{background:var(--bg2);color:#e6eefb}
+
+ 
+  .blob{position:fixed;z-index:0;filter:blur(36px);opacity:.55;pointer-events:none}
+  .b1{width:420px;height:420px;left:-80px;top:-80px;background:linear-gradient(180deg,#60a5fa,#3b82f6)}
+  .b2{width:380px;height:380px;right:-100px;bottom:-100px;background:linear-gradient(180deg,#7c3aed,#c084fc)}
+
+
+  .app{max-width:1400px;margin:28px auto;padding:18px;display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start;z-index:1}
+  @media(max-width:1100px){ .app{grid-template-columns:1fr; padding:12px} }
+
+ 
+  .panel{position:relative;background:var(--card);border-radius:14px;padding:18px;backdrop-filter:blur(8px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.6);overflow:auto;max-height:82vh}
+  body.dark .panel{background:rgba(8,14,30,0.45);border:1px solid rgba(255,255,255,0.06)}
+
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .brand h1{margin:0;color:var(--accent);font-size:18px}
+  .controls{display:flex;gap:8px;align-items:center}
+
+  button{cursor:pointer;border:0;border-radius:10px;padding:8px 12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid rgba(37,99,235,0.08);font-weight:600}
+  button.small{padding:6px 8px;font-size:13px}
+  .muted{color:var(--muted);font-size:13px}
+
+ 
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .tab-btn{background:transparent;border:1px solid transparent;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--muted)}
+  .tab-btn.active{background:linear-gradient(90deg,#eef6ff,#f7fbff);border:1px solid rgba(37,99,235,0.08);color:var(--accent);font-weight:700}
+  body.dark .tab-btn.active{background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));color:#bfe0ff}
+
+  label{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+  input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(6,20,40,0.06);margin-top:6px;background:transparent}
+  textarea{min-height:88px;resize:vertical}
+  .entry{display:flex;justify-content:space-between;padding:8px;border-radius:10px;border:1px solid rgba(6,20,40,0.04);margin-bottom:8px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4))}
+
+ 
+  .preview{background:transparent;padding:24px;overflow:auto}
+  .resume-paper{max-width:820px;margin:0 auto;border-radius:12px;padding:28px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 12px 40px rgba(10,20,40,0.06)}
+  body.dark .resume-paper{background:linear-gradient(180deg,#071129,#041027)}
+
+  .res-header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+  .res-left{flex:1}
+  .res-name{font-size:24px;margin:0;font-weight:800}
+  .res-title{color:var(--accent);margin-top:6px;font-weight:700}
+  .res-contact{margin-top:8px;color:var(--muted);font-size:13px}
+  .res-right{width:220px;text-align:right}
+
+  .skill-chip{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(37,99,235,0.08),rgba(124,58,237,0.06));color:var(--accent);font-weight:700;margin:6px 6px 0 0;opacity:0;transform:translateY(12px);animation:chipIn .4s forwards}
+  @keyframes chipIn{to{transform:none;opacity:1}}
+
+  .section{margin-top:18px}
+  .section h3{margin:0 0 8px;color:var(--accent);font-size:13px}
+  .muted-block{color:var(--muted);font-size:13px}
+
+  .templates{display:flex;gap:10px;margin-top:10px}
+  .template-thumb{width:84px;height:64px;border-radius:8px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;background:linear-gradient(180deg,#fff,#f7faff)}
+  .template-thumb.active{border-color:var(--accent);box-shadow:0 8px 30px rgba(37,99,235,0.12);transform:translateY(-6px)}
+
+
+  @media(max-width:880px){
+    .res-right{display:none}
+    .skills{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="app">
+    
+    <div class="panel" aria-label="Controls">
+      <header>
+        <div class="brand">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#2563eb"></rect><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <h1>Resume Builder</h1>
+        </div>
+
+        <div class="controls">
+          <button class="ghost small" id="themeToggle"><i data-lucide="sun" style="height:16px;width:16px"></i>Theme</button>
+          <button id="modeToggle" class="small"><i data-lucide="zap" style="height:16px;width:16px"></i>Advanced</button>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tabProfile" role="tab"><i data-lucide="user"></i>Profile</button>
+        <button class="tab-btn" data-tab="tabEducation" role="tab"><i data-lucide="book"></i>Education</button>
+        <button class="tab-btn" data-tab="tabExperience" role="tab"><i data-lucide="briefcase"></i>Experience</button>
+        <button class="tab-btn advanced-only" data-tab="tabProjects" role="tab"><i data-lucide="lightbulb"></i>Projects</button>
+        <button class="tab-btn advanced-only" data-tab="tabExtras" role="tab"><i data-lucide="award"></i>Extras</button>
+      </div>
+
+     
+      <div id="tabProfile" class="tab-pane">
+        <label>Profile image URL</label>
+        <input id="profilePic" placeholder="https://...jpg">
+
+        <label>Name</label><input id="name" placeholder="Amit Yadav">
+        <label>Title</label><input id="title" placeholder="Frontend Developer">
+        <label>Contact (email • phone • city)</label><input id="contact" placeholder="amit@example.com • +91 ... • City">
+
+        <label>Social (comma-separated URLs)</label><input id="social" placeholder="LinkedIn, GitHub, Portfolio">
+
+        <label>Summary</label><textarea id="summary" placeholder="A short 2–3 line professional summary..."></textarea>
+
+        <label>Skills</label>
+        <div style="display:flex;gap:8px;">
+          <input id="skillInput" placeholder="e.g., JavaScript">
+          <button id="addSkill" class="small ghost">Add</button>
+        </div>
+        <div id="skillsWrap" class="skills" style="margin-top:8px"></div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="exportPdf" class="small"><i data-lucide="download"></i> Export PDF</button>
+          <button id="downloadJson" class="small ghost"><i data-lucide="code"></i> JSON</button>
+          <button id="shareBtn" class="small ghost"><i data-lucide="link"></i> Share</button>
+        </div>
+      </div>
+
+      <div id="tabEducation" class="tab-pane" style="display:none">
+        <div id="eduWrap"></div>
+        <div style="margin-top:8px">
+          <button id="addEdu" class="small advanced-only">+ Add Education</button>
+        </div>
+      </div>
+
+      <div id="tabExperience" class="tab-pane" style="display:none">
+        <div id="expWrap"></div>
+        <div style="margin-top:8px">
+          <button id="addExp" class="small advanced-only">+ Add Experience</button>
+        </div>
+      </div>
+
+      <div id="tabProjects" class="tab-pane advanced-only" style="display:none">
+        <div id="projWrap"></div>
+        <div style="margin-top:8px">
+          <button id="addProj" class="small advanced-only">+ Add Project</button>
+        </div>
+      </div>
+
+      <div id="tabExtras" class="tab-pane advanced-only" style="display:none">
+        <label>Languages (comma-separated)</label>
+        <input id="languages" placeholder="English, Hindi">
+        <label>Awards / Certificates (comma-separated)</label>
+        <input id="awards">
+      </div>
+    </div>
+
+    <div class="preview panel" aria-live="polite">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+        <div>
+          <div style="font-weight:700;color:var(--muted)">Preview</div>
+          <div class="muted" style="font-size:13px">Live — switch templates in Advanced Mode</div>
+        </div>
+
+        <div class="templates" id="templateSelector" style="display:flex;gap:8px">
+          <div class="template-thumb active" data-template="formal">Formal</div>
+          <div class="template-thumb" data-template="modern">Modern</div>
+          <div class="template-thumb" data-template="creative">Creative</div>
+        </div>
+      </div>
+
+      <div class="resume-paper" id="resumePaper" role="document" aria-label="Resume">
+    
+      </div>
+    </div>
+  </div>
+
+<script>
+ 
+  if(window.lucide) lucide.replace();
+
+ 
+  const KEY = 'attractive_resume_templates_v1';
+  const state = {
+    profilePic:'', name:'', title:'', contact:'', social:[], summary:'', skills:[],
+    education:[], experience:[], projects:[], languages:[], awards:[],
+    template: 'formal', mode: 'simple', theme: 'light'
+  };
+
+  (function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(raw){ Object.assign(state, JSON.parse(raw)); }
+      const savedMode = localStorage.getItem('resume_mode'); if(savedMode) state.mode = savedMode;
+      const savedTheme = localStorage.getItem('resume_theme'); if(savedTheme) state.theme = savedTheme;
+      const savedTemplate = localStorage.getItem('resume_template'); if(savedTemplate) state.template = savedTemplate;
+    }catch(e){}
+  })();
+
+  
+  const $ = id => document.getElementById(id);
+  const resumePaper = $('resumePaper');
+
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); localStorage.setItem('resume_mode', state.mode); localStorage.setItem('resume_theme', state.theme); localStorage.setItem('resume_template', state.template);}catch(e){} }
+  function escapeHtml(s){ if(s===undefined||s===null) return ''; return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+  function shortUrl(u){ try{ const url = new URL(u); return url.hostname.replace('www.',''); }catch(e){ return u.length>25? u.slice(0,22)+'...' : u; } }
+
+ 
+  function renderPreview(){
+    const socialHtml = (state.social||[]).filter(Boolean).map(s=>`<a href="${escapeHtml(s)}" target="_blank" style="color:inherit;text-decoration:none">${escapeHtml(shortUrl(s))}</a>`).join(' • ');
+    const skillsHtml = (state.skills||[]).map((s,i)=>`<span class="skill-chip" style="animation-delay:${i*40}ms">${escapeHtml(s)}</span>`).join('');
+    const eduHtml = (state.education||[]).map(e=>`<div class="item"><div style="font-weight:700">${escapeHtml(e.degree)}</div><div class="muted-block">${escapeHtml(e.inst)} — ${escapeHtml(e.year)}</div></div>`).join('');
+    const expHtml = (state.experience||[]).map(e=>`<div class="item"><div style="font-weight:700">${escapeHtml(e.role)} <span class="muted-block">— ${escapeHtml(e.org)} (${escapeHtml(e.period)})</span></div><div class="muted-block">${escapeHtml(e.desc)}</div></div>`).join('');
+    const projHtml = (state.projects||[]).map(p=>`<div class="item"><div style="font-weight:700">${escapeHtml(p.name)} <span class="muted-block">— ${escapeHtml(p.tech)}</span></div><div class="muted-block">${escapeHtml(p.desc)} ${p.link?`<div>Link: <a href="${escapeHtml(p.link)}" target="_blank">${escapeHtml(shortUrl(p.link))}</a></div>`:''}</div></div>`).join('');
+    const awardsHtml = (state.awards||[]).filter(Boolean).map(a=>`<div class="item">${escapeHtml(a)}</div>`).join('');
+    const langHtml = (state.languages||[]).filter(Boolean).join(' • ');
+
+    if(state.template === 'formal'){
+      resumePaper.innerHTML = `
+        <div class="res-header">
+          <div class="res-left">
+            ${state.profilePic? `<img src="${escapeHtml(state.profilePic)}" alt="profile" style="width:90px;height:90px;border-radius:10px;object-fit:cover;margin-bottom:8px">` : ''}
+            <h2 class="res-name">${escapeHtml(state.name||'Your Name')}</h2>
+            <div class="res-title">${escapeHtml(state.title||'Job Title')}</div>
+            <div class="res-contact" style="margin-top:8px">${escapeHtml(state.contact||'email • phone • city')}</div>
+            ${socialHtml? `<div style="margin-top:6px">${socialHtml}</div>` : ''}
+          </div>
+          <div class="res-right">
+            ${skillsHtml}
+          </div>
+        </div>
+        <div class="section"><h3>Profile</h3><div class="muted-block">${escapeHtml(state.summary||'Summary...')}</div></div>
+        ${state.experience.length? `<div class="section"><h3>Experience</h3>${expHtml}</div>` : ''}
+        ${state.education.length? `<div class="section"><h3>Education</h3>${eduHtml}</div>` : ''}
+        ${state.projects.length? `<div class="section"><h3>Projects</h3>${projHtml}</div>` : ''}
+        ${state.languages.length? `<div class="section"><h3>Languages</h3><div class="muted-block">${escapeHtml(langHtml)}</div></div>` : ''}
+        ${state.awards.length? `<div class="section"><h3>Achievements</h3>${awardsHtml}</div>` : ''}
+        <div style="margin-top:18px;font-size:11px;color:var(--muted);text-align:center">Generated with Attractive Resume Builder</div>
+      `;
+    } else if(state.template === 'modern'){
+      resumePaper.innerHTML = `
+        <div style="display:flex;gap:18px;align-items:flex-start">
+          <div style="flex:1">
+            <h2 style="margin:0">${escapeHtml(state.name||'Your Name')}</h2>
+            <div style="color:var(--accent);font-weight:700;margin-top:6px">${escapeHtml(state.title||'Job Title')}</div>
+            <div style="margin-top:10px" class="muted-block">${escapeHtml(state.summary||'Summary...')}</div>
+            ${state.experience.length? `<div class="section"><h3>Experience</h3>${expHtml}</div>` : ''}
+            ${state.projects.length? `<div class="section"><h3>Projects</h3>${projHtml}</div>` : ''}
+          </div>
+          <div style="width:240px">
+            ${state.profilePic? `<img src="${escapeHtml(state.profilePic)}" alt="profile" style="width:100%;border-radius:8px;object-fit:cover;margin-bottom:12px">` : ''}
+            <div style="margin-bottom:10px;color:var(--muted)">${escapeHtml(state.contact||'email • phone • city')}</div>
+            <div style="margin-bottom:10px">${socialHtml}</div>
+            <div class="section"><h3>Skills</h3>${skillsHtml}</div>
+            ${state.education.length? `<div class="section"><h3>Education</h3>${eduHtml}</div>` : ''}
+          </div>
+        </div>
+      `;
+    } else { 
+      resumePaper.innerHTML = `
+        <div style="background:linear-gradient(90deg,#eef2ff,#fff);padding:12px;border-radius:8px;display:flex;gap:12px;align-items:center">
+          ${state.profilePic? `<img src="${escapeHtml(state.profilePic)}" alt="profile" style="width:84px;height:84px;border-radius:12px;object-fit:cover">` : ''}
+          <div>
+            <h2 style="margin:0">${escapeHtml(state.name||'Your Name')}</h2>
+            <div style="color:var(--accent);font-weight:700">${escapeHtml(state.title||'Job Title')}</div>
+            <div style="margin-top:6px;color:var(--muted)">${escapeHtml(state.contact||'email • phone • city')}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:18px;margin-top:12px">
+          <div style="flex:1">
+            <div class="section"><h3>About</h3><div class="muted-block">${escapeHtml(state.summary||'Summary...')}</div></div>
+            ${state.projects.length? `<div class="section"><h3>Selected Projects</h3>${projHtml}</div>` : ''}
+            ${state.experience.length? `<div class="section"><h3>Experience</h3>${expHtml}</div>` : ''}
+          </div>
+          <div style="width:220px">
+            <div class="section"><h3>Skills</h3>${skillsHtml}</div>
+            ${state.education.length? `<div class="section"><h3>Education</h3>${eduHtml}</div>` : ''}
+            ${state.languages.length? `<div class="section"><h3>Languages</h3><div class="muted-block">${escapeHtml(langHtml)}</div></div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    requestAnimationFrame(()=>{
+      document.querySelectorAll('.skill-chip').forEach((el,i)=>{
+        el.style.animation = `chipIn .45s ease ${i*40}ms both`;
+      });
+    });
+  }
+
+  function wireProfile(){
+    $('profilePic').value = state.profilePic || '';
+    $('name').value = state.name || '';
+    $('title').value = state.title || '';
+    $('contact').value = state.contact || '';
+    $('social').value = (state.social || []).join(', ');
+    $('summary').value = state.summary || '';
+    $('skillInput').value = '';
+    renderSkills();
+  }
+  function syncProfile(){
+    state.profilePic = $('profilePic').value.trim();
+    state.name = $('name').value.trim();
+    state.title = $('title').value.trim();
+    state.contact = $('contact').value.trim();
+    state.social = $('social').value.split(',').map(s=>s.trim()).filter(Boolean);
+    state.summary = $('summary').value.trim();
+    save(); renderPreview();
+  }
+  ['profilePic','name','title','contact','social','summary'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', syncProfile);
+  });
+
+  function renderSkills(){
+    skillsWrap.innerHTML = '';
+    (state.skills||[]).forEach((sk,idx)=>{
+      const el = document.createElement('div');
+      el.className = 'entry';
+      el.style.alignItems = 'center';
+      el.innerHTML = `<div style="flex:1">${escapeHtml(sk)}</div><div><button class="small ghost">Remove</button></div>`;
+      el.querySelector('button').onclick = ()=>{
+        state.skills.splice(idx,1); renderSkills(); save(); renderPreview();
+      };
+      skillsWrap.appendChild(el);
+    });
+  }
+  $('addSkill').onclick = ()=>{
+    const v = $('skillInput').value.trim(); if(!v) return;
+    state.skills.push(v); $('skillInput').value=''; renderSkills(); save(); renderPreview();
+  };
+  $('skillInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('addSkill').click(); } });
+
+  
+  function addEducation(data={degree:'B.Sc Computer Science', inst:'University', year:'2024'}){
+    state.education.push({...data}); renderEducation(); save(); renderPreview();
+  }
+  function renderEducation(){
+    eduWrap.innerHTML = '';
+    (state.education||[]).forEach((ed,idx)=>{
+      const div = document.createElement('div'); div.className='entry';
+      div.innerHTML = `<div style="flex:1">
+        <input placeholder="Degree" value="${escapeHtml(ed.degree)}" data-field="degree" style="margin-bottom:6px"/>
+        <input placeholder="Institution" value="${escapeHtml(ed.inst)}" data-field="inst" style="margin-bottom:6px"/>
+        <input placeholder="Year" value="${escapeHtml(ed.year)}" data-field="year" style="width:120px"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <button class="small ghost">Delete</button>
+      </div>`;
+      eduWrap.appendChild(div);
+      div.querySelectorAll('input').forEach(inp=>{
+        inp.addEventListener('input', e=>{
+          state.education[idx][inp.dataset.field] = inp.value;
+          save(); renderPreview();
+        });
+      });
+      div.querySelector('button').onclick = ()=>{
+        state.education.splice(idx,1); renderEducation(); save(); renderPreview();
+      };
+    });
+    Sortable.create(eduWrap, {animation:150, onEnd: updateEducationOrder});
+  }
+  function updateEducationOrder(){ const arr=[]; eduWrap.querySelectorAll('.entry').forEach(node=>{ const i=node.querySelectorAll('input'); arr.push({degree:i[0].value, inst:i[1].value, year:i[2].value}); }); state.education = arr; save(); renderPreview(); }
+
+  function addExperience(data={role:'Frontend Intern',org:'Example Co',period:'2023 - 2024',desc:'Worked on UI'}){ state.experience.push({...data}); renderExperience(); save(); renderPreview(); }
+  function renderExperience(){
+    expWrap.innerHTML=''; (state.experience||[]).forEach((ex,idx)=>{
+      const div = document.createElement('div'); div.className='entry';
+      div.innerHTML = `<div style="flex:1">
+        <input placeholder="Role" value="${escapeHtml(ex.role)}" data-field="role" style="margin-bottom:6px"/>
+        <input placeholder="Organization" value="${escapeHtml(ex.org)}" data-field="org" style="margin-bottom:6px"/>
+        <input placeholder="Period" value="${escapeHtml(ex.period)}" data-field="period" style="margin-bottom:6px;width:140px"/>
+        <textarea placeholder="Description" data-field="desc" style="margin-top:6px">${escapeHtml(ex.desc)}</textarea>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <button class="small ghost">Delete</button>
+      </div>`;
+      expWrap.appendChild(div);
+      div.querySelectorAll('input,textarea').forEach(inp=>{
+        inp.addEventListener('input', e=>{ state.experience[idx][inp.dataset.field] = inp.value; save(); renderPreview(); });
+      });
+      div.querySelector('button').onclick = ()=>{
+        state.experience.splice(idx,1); renderExperience(); save(); renderPreview();
+      };
+    });
+    Sortable.create(expWrap, {animation:150, onEnd: updateExperienceOrder});
+  }
+  function updateExperienceOrder(){ const arr=[]; expWrap.querySelectorAll('.entry').forEach(node=>{ const i=node.querySelectorAll('input,textarea'); arr.push({role:i[0].value, org:i[1].value, period:i[2].value, desc:i[3].value}); }); state.experience = arr; save(); renderPreview(); }
+
+  
+  function addProject(data={name:'Project',tech:'React,Node',desc:'Short desc',link:''}){ state.projects.push({...data}); renderProjects(); save(); renderPreview(); }
+  function renderProjects(){
+    projWrap.innerHTML=''; (state.projects||[]).forEach((p,idx)=>{
+      const div = document.createElement('div'); div.className='entry';
+      div.innerHTML = `<div style="flex:1">
+        <input placeholder="Name" value="${escapeHtml(p.name)}" data-field="name" style="margin-bottom:6px"/>
+        <input placeholder="Tech (comma)" value="${escapeHtml(p.tech)}" data-field="tech" style="margin-bottom:6px"/>
+        <input placeholder="Link (optional)" value="${escapeHtml(p.link)}" data-field="link" style="margin-bottom:6px"/>
+        <textarea placeholder="Short description" data-field="desc" style="margin-top:6px">${escapeHtml(p.desc)}</textarea>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <button class="small ghost">Delete</button>
+      </div>`;
+      projWrap.appendChild(div);
+      div.querySelectorAll('input,textarea').forEach(inp=>{
+        inp.addEventListener('input', e=>{ state.projects[idx][inp.dataset.field] = inp.value; save(); renderPreview(); });
+      });
+      div.querySelector('button').onclick = ()=>{
+        state.projects.splice(idx,1); renderProjects(); save(); renderPreview();
+      };
+    });
+    Sortable.create(projWrap, {animation:150, onEnd: ()=>{ const arr=[]; projWrap.querySelectorAll('.entry').forEach(node=>{ const inputs=node.querySelectorAll('input,textarea'); arr.push({name:inputs[0].value, tech:inputs[1].value, link:inputs[2].value, desc:inputs[3].value}); }); state.projects=arr; save(); renderPreview(); }});
+  }
+
+  
+  function syncExtras(){ state.languages = ($('languages')?.value||'').split(',').map(s=>s.trim()).filter(Boolean); state.awards = ($('awards')?.value||'').split(',').map(s=>s.trim()).filter(Boolean); save(); renderPreview(); }
+
+  
+  function createShareLink(){ try{ const payload = btoa(unescape(encodeURIComponent(JSON.stringify(state)))); return location.origin + location.pathname + '#resume=' + payload; }catch(e){ return null; } }
+  $('shareBtn').onclick = async ()=>{
+    const url = createShareLink(); if(!url){ alert('Could not create link'); return; }
+    try{ await navigator.clipboard.writeText(url); alert('Link copied to clipboard'); }catch(e){ prompt('Copy link', url); }
+  };
+
+ 
+  $('downloadJson').onclick = ()=>{ const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'}); saveAs(blob,(state.name||'resume')+'.json'); };
+
+  
+  $('exportPdf').onclick = ()=> {
+    const opt = { margin:0.6, filename:(state.name||'resume')+'.pdf', image:{type:'jpeg',quality:0.95}, html2canvas:{scale:2,useCORS:true}, jsPDF:{unit:'in',format:'a4',orientation:'portrait'} };
+    document.body.style.pointerEvents='none';
+    setTimeout(()=> html2pdf().set(opt).from(resumePaper).save().then(()=>{ document.body.style.pointerEvents='auto'; }), 180);
+  };
+
+ 
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-pane').forEach(p=>p.style.display='none');
+      document.getElementById(btn.dataset.tab).style.display='block';
+    });
+  });
+ 
+  document.querySelectorAll('.tab-pane').forEach(p=>p.style.display='none');
+  document.getElementById('tabProfile').style.display='block';
+
+  function applyMode(m){
+    state.mode = m;
+    document.querySelectorAll('.advanced-only').forEach(el=> el.style.display = (m==='advanced') ? 'block' : 'none');
+    $('modeToggle').textContent = (m==='advanced') ? 'Simple' : 'Advanced';
+    localStorage.setItem('resume_mode', m);
+  }
+  $('modeToggle').addEventListener('click', ()=> { applyMode(state.mode==='advanced' ? 'simple' : 'advanced'); save(); });
+
+
+  function applyTheme(t){
+    state.theme = t; if(t==='dark') document.body.classList.add('dark'); else document.body.classList.remove('dark'); localStorage.setItem('resume_theme', t);
+  }
+  $('themeToggle').addEventListener('click', ()=> applyTheme(state.theme==='dark' ? 'light' : 'dark'));
+
+  
+  document.querySelectorAll('.template-thumb').forEach(el=>{
+    el.addEventListener('click', ()=> {
+      document.querySelectorAll('.template-thumb').forEach(x=>x.classList.remove('active'));
+      el.classList.add('active'); state.template = el.dataset.template; localStorage.setItem('resume_template', state.template); renderPreview();
+    });
+  });
+
+ 
+  $('addEdu').addEventListener('click', ()=> addEducation());
+  $('addExp').addEventListener('click', ()=> addExperience());
+  $('addProj').addEventListener('click', ()=> addProject());
+
+ 
+  setTimeout(()=>{ if($('languages')) $('languages').addEventListener('input', syncExtras); if($('awards')) $('awards').addEventListener('input', syncExtras); }, 100);
+
+ 
+  (function init(){
+    if(state && state.name) {
+     
+    } else {
+    
+      state.name = 'Amit Yadav'; state.title='Frontend Developer'; state.contact='amit@example.com • +91 98765 43210 • India';
+      state.summary = "Front-end developer building fast, responsive and accessible web applications. Focused on React and performance.";
+      state.skills = ['JavaScript','HTML','CSS','React'];
+      state.education = [{degree:'B.Tech - Computer Science',inst:'GL Bajaj Institute',year:'2025'}];
+      state.experience = [{role:'Frontend Intern',org:'Example Co',period:'2024 - 2025',desc:'Built UI components and optimized performance.'}];
+    }
+  
+    if(localStorage.getItem('resume_mode')) state.mode = localStorage.getItem('resume_mode');
+    if(localStorage.getItem('resume_theme')) state.theme = localStorage.getItem('resume_theme');
+    if(localStorage.getItem('resume_template')) state.template = localStorage.getItem('resume_template');
+
+    applyMode(state.mode || 'simple'); applyTheme(state.theme || 'light');
+    wireProfile(); renderEducation(); renderExperience(); renderProjects(); renderPreview();
+
+    $('profilePic').value = state.profilePic || '';
+    $('name').value = state.name || '';
+    $('title').value = state.title || '';
+    $('contact').value = state.contact || '';
+    $('social').value = (state.social || []).join(', ');
+    $('summary').value = state.summary || '';
+   
+    if($('languages')) $('languages').value = (state.languages || []).join(', ');
+    if($('awards')) $('awards').value = (state.awards || []).join(', ');
+    save();
+  })();
+
+ 
+  function renderEducation(){ renderEducation(); } 
+  function renderExperience(){ renderExperience(); }
+  function renderProjects(){ renderProjects(); }
+  function wireProfile(){ wireProfile(); } 
+
+  
+  window.resumeBuilder = { state, save, renderPreview };
+
+ 
+  (function loadFromHash(){
+    try{
+      if(location.hash && location.hash.startsWith('#resume=')){
+        const payload = location.hash.replace('#resume=','');
+        const json = decodeURIComponent(escape(atob(payload)));
+        const obj = JSON.parse(json);
+        Object.assign(state, obj); save(); 
+        
+        $('profilePic').value = state.profilePic || '';
+        $('name').value = state.name || '';
+        $('title').value = state.title || '';
+        $('contact').value = state.contact || '';
+        $('social').value = (state.social || []).join(', ');
+        $('summary').value = state.summary || '';
+        renderSkills(); renderEducation(); renderExperience(); renderProjects(); renderPreview();
+      }
+    }catch(e){}
+  })();
+
+  setInterval(save, 2000);
+</script>
+<script> if(window.lucide) lucide.replace() </script>
+</body>
+</html>

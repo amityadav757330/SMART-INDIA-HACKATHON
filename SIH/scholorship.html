@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarships - Career Advisor</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.12.0/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-900 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+    <a href="index.html" class="text-2xl font-bold">Career Advisor</a>
+    <div class="space-x-6">
+      <a href="dashboard.html" class="hover:text-yellow-400">Dashboard</a>
+      <a href="scholarships.html" class="text-yellow-400 font-semibold">Scholarships</a>
+      <a href="login.html" class="hover:text-yellow-400">Login</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="bg-gradient-to-r from-blue-800 to-indigo-700 text-white py-16 text-center">
+    <h1 class="text-4xl font-bold">Explore Scholarships That Shape Your Future 🎓</h1>
+    <p class="mt-3 text-lg">Find scholarships, know eligibility, and learn how to apply successfully.</p>
+  </header>
+
+  <!-- Search + Filters -->
+  <section class="max-w-6xl mx-auto py-8 px-6" x-data="{ category: 'All', search: '' }">
+    <div class="flex flex-col md:flex-row md:justify-between gap-4 items-center">
+      <!-- Search bar -->
+      <input x-model="search" type="text" placeholder="🔍 Search scholarships..."
+             class="w-full md:w-1/2 px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500">
+
+      <!-- Filter buttons -->
+      <div class="flex gap-2">
+        <button @click="category = 'All'" :class="category === 'All' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
+                class="px-4 py-2 rounded-lg font-medium">All</button>
+        <button @click="category = 'Engineering'" :class="category === 'Engineering' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
+                class="px-4 py-2 rounded-lg font-medium">Engineering</button>
+        <button @click="category = 'Abroad'" :class="category === 'Abroad' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
+                class="px-4 py-2 rounded-lg font-medium">Abroad</button>
+        <button @click="category = 'Sports'" :class="category === 'Sports' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
+                class="px-4 py-2 rounded-lg font-medium">Sports</button>
+      </div>
+    </div>
+
+    <!-- Scholarship Listings -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8" 
+         x-data="{ scholarships: [
+           { title: 'National Talent Scholarship', desc: 'Supports top students in Engineering & Science courses.', 
+             eligibility: 'Class 12 passed, min 85%', deadline: '30th Sept 2025', category: 'Engineering', 
+             badge: 'Merit-based', progress: 70, amount: '₹50,000 per year', 
+             process: 'Apply online → Upload documents → Merit list selection', link: '#' },
+
+           { title: 'Global Education Fund', desc: 'Funding support for students going abroad for UG & PG.', 
+             eligibility: 'IELTS/TOEFL required, UG/PG applicants', deadline: '15th Oct 2025', category: 'Abroad', 
+             badge: 'International', progress: 50, amount: '$10,000 grant', 
+             process: 'Submit SOP → Provide transcripts → Interview round', link: '#' },
+
+           { title: 'Sports Excellence Scholarship', desc: 'For students excelling in sports while pursuing education.', 
+             eligibility: 'State/National sports certificate', deadline: '5th Nov 2025', category: 'Sports', 
+             badge: 'Sports-based', progress: 20, amount: '₹1,00,000 per year', 
+             process: 'Register online → Submit sports certificates → Selection trial', link: '#' }
+         ] }">
+
+      <template x-for="scholarship in scholarships.filter(s => 
+                (category === 'All' || s.category === category) &&
+                (s.title.toLowerCase().includes(search.toLowerCase()) || s.eligibility.toLowerCase().includes(search.toLowerCase()))
+              )" :key="scholarship.title">
+        <div class="bg-white rounded-xl shadow-md p-6 border hover:shadow-xl transition transform hover:scale-105 relative">
+          <!-- Badge -->
+          <span class="absolute top-3 right-3 bg-green-500 text-xs font-bold px-2 py-1 rounded-lg" 
+                x-text="scholarship.badge"></span>
+
+          <h3 class="text-lg font-semibold text-blue-800" x-text="scholarship.title"></h3>
+          <p class="mt-2 text-gray-600" x-text="scholarship.desc"></p>
+          <p class="mt-2 text-sm"><strong>Eligibility:</strong> <span x-text="scholarship.eligibility"></span></p>
+          <p class="text-sm"><strong>Amount:</strong> <span x-text="scholarship.amount"></span></p>
+          <p class="text-sm"><strong>Deadline:</strong> <span x-text="scholarship.deadline"></span></p>
+          <p class="text-sm mt-1"><strong>Application Process:</strong> <span x-text="scholarship.process"></span></p>
+
+          <!-- Progress bar -->
+          <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-blue-600 h-2 rounded-full" :style="'width:' + scholarship.progress + '%'"></div>
+          </div>
+
+          <a :href="scholarship.link" class="mt-4 inline-block bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800">Apply Now</a>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- Extra Info: Tips & FAQs -->
+  <section class="max-w-5xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold text-blue-900 mb-6">💡 Scholarship Tips</h2>
+    <ul class="list-disc ml-6 text-gray-700 space-y-2">
+      <li>Start applying early to avoid last-minute rush.</li>
+      <li>Prepare a strong SOP (Statement of Purpose) for international scholarships.</li>
+      <li>Keep your documents ready (mark sheets, ID proofs, certificates).</li>
+      <li>Check eligibility carefully before applying.</li>
+    </ul>
+
+    <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-6">❓ Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      <details class="bg-white shadow p-4 rounded-lg">
+        <summary class="cursor-pointer font-medium text-blue-700">Who can apply for these scholarships?</summary>
+        <p class="mt-2 text-gray-600">Any eligible student based on academic, financial, or sports criteria can apply.</p>
+      </details>
+      <details class="bg-white shadow p-4 rounded-lg">
+        <summary class="cursor-pointer font-medium text-blue-700">How to track application status?</summary>
+        <p class="mt-2 text-gray-600">Most portals provide tracking IDs; you can also check results on official sites.</p>
+      </details>
+      <details class="bg-white shadow p-4 rounded-lg">
+        <summary class="cursor-pointer font-medium text-blue-700">Can I apply to multiple scholarships?</summary>
+        <p class="mt-2 text-gray-600">Yes, but make sure you meet the eligibility for each scholarship.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-center py-6 mt-10">
+    <p>&copy; 2025 Career Advisor | Scholarships & Career Guidance</p>
+  </footer>
+</body>
+</html>

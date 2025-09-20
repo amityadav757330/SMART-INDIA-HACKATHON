@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Quiz | Career & Education Advisor</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { 
+      font-family: 'Segoe UI', sans-serif; 
+      background: linear-gradient(to right, #e3f2fd, #f1f8e9); 
+      margin:0; padding:0; color:#333; 
+    }
+
+    .navbar { 
+      display:flex; justify-content:space-between; align-items:center; 
+      padding:15px 30px; background: linear-gradient(to right, #1565c0, #42a5f5); color:white; 
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .navbar a { color:white; text-decoration:none; margin-left:20px; font-weight:bold; transition:0.3s; }
+    .navbar a:hover { color:#ffeb3b; }
+    .navbar .logo { width:50px; height:50px; margin-right:10px; border-radius:8px; }
+
+    main { max-width:750px; margin:40px auto; padding:0 20px; }
+    .card { 
+      background:white; padding:35px; border-radius:15px; box-shadow:0 6px 18px rgba(0,0,0,0.15); text-align:center; 
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+
+    h2 { color:#1565c0; margin-bottom:20px; }
+    h3 { color:#1e88e5; margin-top:20px; }
+
+    button.option { 
+      background: linear-gradient(to right, #42a5f5, #1565c0); 
+      color:white; border:none; padding:12px 22px; margin:10px; border-radius:10px; cursor:pointer; 
+      font-size:1em; transition:0.3s; 
+    }
+    button.option:hover { background: linear-gradient(to right, #1565c0, #42a5f5); }
+
+    input#nameInput { padding:10px; font-size:1em; width:80%; margin-bottom:15px; border-radius:8px; border:1px solid #ccc; }
+
+    ul { text-align:left; margin-top:15px; }
+    ul li { margin:10px 0; padding-left:20px; position:relative; }
+    ul li:before { content:"✔"; position:absolute; left:0; color:#43a047; font-weight:bold; }
+
+    footer { 
+      background: linear-gradient(to right, #1565c0, #42a5f5); color:white; text-align:center; padding:20px 0; margin-top:30px; box-shadow:0 -2px 6px rgba(0,0,0,0.1);
+    }
+
+    .hint { font-size:0.9em; color:#555; margin-bottom:15px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="images/logo.png" class="logo" onerror="this.style.display='none'">
+      <span style="font-size:1.4em; font-weight:bold;">Career & Education Advisor</span>
+    </div>
+    <div class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="scholarships.html">Scholarships</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <!-- Quiz Card -->
+  <main>
+    <div class="card" id="quizCard">
+      <!-- Quiz content will be generated here -->
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Career & Education Advisor | Govt. of J&K</p>
+  </footer>
+
+  <!-- Quiz Script -->
+  <script>
+    const quizSteps = [
+      {question:"Enter your name:", type:"input", hint:"We will use this to personalize your results."},
+      {question:"Pick your main interest:", type:"options", options:["Creative","Science & Technology","Commerce","Vocational/Hands-on"], hint:"Choose what you enjoy most."},
+      {question:"Preferred work style?", type:"options", options:["Team","Solo"], hint:"Do you like working with others or independently?"},
+      {question:"Type of learning you enjoy:", type:"options", options:["Practical","Theoretical"], hint:"Do you prefer hands-on tasks or conceptual study?"},
+      {question:"What motivates you most?", type:"options", options:["Leadership","Technical Skills","Creativity","Helping Others"], hint:"Select what drives you to succeed."}
+    ];
+
+    const resultsMap = { 
+      "Creative":"Arts & Humanities", 
+      "Science & Technology":"Science & Engineering", 
+      "Commerce":"Commerce & Management", 
+      "Vocational/Hands-on":"Vocational & Technical"
+    };
+
+    const careers = { 
+      "Arts & Humanities":["B.A.","Media & Journalism","Teaching","Design & Fine Arts"], 
+      "Science & Engineering":["B.Sc.","B.Tech/Engineering","Research","Healthcare & Lab Science"], 
+      "Commerce & Management":["B.Com.","Chartered Accountant","Banking","MBA/Management"], 
+      "Vocational & Technical":["Diploma Courses","Skilled Jobs","Entrepreneurship","Industrial Training"]
+    };
+
+    let quizData = {name:"", answers:[]}, step = 0;
+
+    function nextStep(answer){
+      const card = document.getElementById('quizCard');
+
+      // Save answer
+      if(quizSteps[step].type === "input"){
+        const val = document.getElementById('nameInput').value.trim();
+        if(!val){ alert("Please enter your name"); return; }
+        quizData.name = val;
+      } else if(answer){
+        quizData.answers.push(answer);
+      }
+
+      step++;
+
+      if(step < quizSteps.length){
+        const q = quizSteps[step];
+        card.innerHTML = "<h2>Step "+(step+1)+": "+q.question+"</h2>";
+        card.innerHTML += "<div class='hint'>"+q.hint+"</div>";
+        if(q.type === "input"){
+          card.innerHTML += "<input id='nameInput' placeholder='Your Name'/>";
+          card.innerHTML += "<br><button class='option' onclick='nextStep()'>Next</button>";
+        } else if(q.type === "options"){
+          q.options.forEach(opt=>{
+            card.innerHTML += "<button class='option' onclick='nextStep(\""+opt+"\")'>"+opt+"</button>";
+          });
+        }
+      } else {
+        // Show results
+        const mainInterest = quizData.answers[0];
+        const stream = resultsMap[mainInterest] || "Arts & Humanities";
+
+        card.innerHTML = "<h2>Hi "+quizData.name+", Recommended Stream: "+stream+"</h2>";
+        card.innerHTML += "<div class='hint'>Based on your answers, these career paths suit your interests and skills:</div>";
+        card.innerHTML += "<ul>";
+        careers[stream].forEach(c=>{ card.innerHTML += "<li>"+c+"</li>"; });
+        card.innerHTML += "</ul>";
+        card.innerHTML += "<button class='option' onclick='restartQuiz()'>Restart Quiz</button>";
+      }
+    }
+
+    function restartQuiz(){ 
+      quizData = {name:"", answers:[]}; step = 0; 
+      const card = document.getElementById('quizCard'); 
+      const firstStep = quizSteps[0];
+      card.innerHTML = "<h2>Step 1: "+firstStep.question+"</h2>";
+      card.innerHTML += "<div class='hint'>"+firstStep.hint+"</div>";
+      card.innerHTML += "<input id='nameInput' placeholder='Your Name'/>";
+      card.innerHTML += "<br><button class='option' onclick='nextStep()'>Next</button>";
+    }
+
+    window.onload = restartQuiz;
+  </script>
+</body>
+</html>

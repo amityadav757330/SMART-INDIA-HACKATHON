@@ -1,0 +1,8 @@
+[
+  { "question": "hello", "answer": "👋 Hello! I can help with career guidance, college search, and scholarship info." },
+  { "question": "hi", "answer": "Hi there! Ask me things like 'recommend', 'college', or 'scholarship'." },
+  { "question": "career", "answer": "🎯 To get career suggestions, Fill your interest in the given area in the Dashboard." },
+  { "question": "college", "answer": "🏫 Use the College Search on the Dashboard to find colleges in J&K." },
+  { "question": "scholarship", "answer": "💰 Visit the Scholarships page for schemes and official links." },
+  { "question": "thank", "answer": "🙏 You're welcome — wish you all the best!" }
+]
